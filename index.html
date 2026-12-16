@@ -1,319 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Portfolio
-    </title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohd Farman — AI Engineer | RAG, Agentic AI &amp; MCP</title>
+<meta name="description" content="Mohd Farman — AI Engineer building production RAG, agentic AI and MCP systems. Anthropic CCDV-F certified, immediate joiner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#0f1626; --card:#121b2e; --card2:#16223a;
+  --text:#e8edf7; --muted:#9aa8c3; --line:#22304d;
+  --accent:#5eead4; --accent2:#818cf8; --accent3:#f0abfc;
+  --grad:linear-gradient(92deg,#5eead4,#818cf8 55%,#f0abfc);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+::selection{background:#2dd4bf;color:#04211c}
 
-    <link rel="icon" href="images/farman_photo.jpg" type="image/icon type">
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:.2px;color:var(--text)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);font-size:.92rem;font-weight:500}
+.navlinks a:hover{color:var(--text);text-decoration:none}
+@media(max-width:760px){.navlinks{display:none}}
 
-    <!-- font awesome cdn link  -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-    />
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:92px 0 76px;background:
+  radial-gradient(700px 380px at 12% -5%,rgba(45,212,191,.16),transparent 60%),
+  radial-gradient(700px 420px at 88% 0%,rgba(129,140,248,.18),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;font-weight:800;margin:14px 0 6px}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:#c7d2e8}
+.hero p.lead{max-width:760px;color:var(--muted);font-size:1.06rem;margin:18px 0 26px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(18,27,46,.75);font-size:.86rem;font-weight:600;color:#dbe4f5}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.badge.cert{border-color:rgba(94,234,212,.45);color:var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;font-size:.98rem;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn.primary{background:var(--grad);color:#0a0e17;box-shadow:0 10px 28px rgba(99,102,241,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(18,27,46,.6)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat b{display:block;font-size:1.7rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.88rem}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-    <!-- custom css file link  -->
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- header section starts  -->
+/* Sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:34px}
+.sec-head .eyebrow{font-size:.8rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-top:8px}
+.sec-head p{color:var(--muted);max-width:720px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card:hover{border-color:#31466e}
+.about-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about-grid p{color:#cbd6ec;margin-bottom:14px}
+.facts{list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.facts li:last-child{border-bottom:none}
+.facts b{color:var(--muted);font-weight:600}
+.facts span{text-align:right;font-weight:600}
 
-    <header>
-      <div id="menu-bars" class="fas fa-bars"></div>
+/* Experience */
+.timeline{display:grid;gap:20px}
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.job h3{font-size:1.22rem;font-weight:750}
+.job .org{color:var(--accent);font-weight:700}
+.job .when{font-family:'JetBrains Mono',monospace;font-size:.84rem;color:var(--muted);white-space:nowrap}
+.job ul{margin:14px 0 0 18px;color:#cbd6ec}
+.job li{margin-bottom:8px}
+.job li::marker{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:#c7d2e8}
 
-      <nav class="navbar">
-        <a href="#home">home</a>
-        <a href="#about">about</a>
-        <a href="#services">skills</a>
-        <a href="#portfolio">projects</a>
-        <a href="#contact">contact</a>
-      </nav>
-    </header>
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj{display:flex;flex-direction:column}
+.proj .tag{font-family:'JetBrains Mono',monospace;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+.proj h3{font-size:1.28rem;font-weight:780;margin:8px 0 10px}
+.proj p{color:#cbd6ec;font-size:.96rem;flex:1}
+.proj .meta{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.proj .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:.93rem}
+.live{display:inline-flex;align-items:center;gap:6px;color:#34d399;font-weight:700}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
 
-    <!-- header section ends -->
+/* Skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skill h3{font-size:1.08rem;font-weight:750;margin-bottom:6px}
+.skill p.sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
 
-    <!-- home section starts  -->
+/* Certs / education / coding */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.cert h3{font-size:1.08rem;font-weight:750;line-height:1.4}
+.cert .issuer{color:var(--accent);font-weight:700;font-size:.9rem;margin:6px 0}
+.cert p{color:var(--muted);font-size:.93rem}
+.cert .links{margin-top:14px;font-weight:700;font-size:.92rem}
+.profile{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.profile h3{font-size:1.1rem;font-weight:750}
+.profile p{color:var(--muted);font-size:.9rem}
+.profile .arrow{font-size:1.3rem;color:var(--accent)}
 
-    <section class="home" id="home">
-      <div id="particles-js"></div>
+/* Contact / footer */
+.contact{text-align:center;padding:64px 28px;background:radial-gradient(560px 260px at 50% 0%,rgba(129,140,248,.20),transparent 65%),var(--card)}
+.contact h2{margin-bottom:10px}
+.contact p{color:var(--muted);max-width:620px;margin:0 auto 26px}
+footer{margin-top:84px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
 
-      <div class="content">
-        <img src="images/farman_photo.jpg" alt="" />
-        <h3>MOHD <span>FARMAN</span></h3>
-        <p>
-          I am a
-          <span class="typing-text" style="color: #287fb9">
-            MERN stack developer
-          </span>
-        </p>
-        <a href="#about" class="btn">about me</a>
-      </div>
-    </section>
-
-    <!-- home section ends -->
-
-    <!-- about section starts  -->
-
-    <section class="about" id="about">
-      <h1 class="heading">about <span>me</span></h1>
-
-      <div class="row">
-
-        <div class="content">
-          <h3><span> Mohd Farman</span></h3>
-          <p class="info">
-            Versatile coder like to solve problems and alongside develop user-friendly 
-            applications using efficient technologies.
-            Always open to diversify skillset by maintaining a constant desire to learn and grow.
-          </p>
-          <div class="box-container">
-            <div class="box">
-              <p><span> designation : </span> Student, B.tech (2020-24)</p>
-              <p><span> institution : </span> N.I.T. Kurukshetra</p>
-              <p><span> experience : </span> 5 months</p>
-              <p><span> address : </span> Amroha, india - 244222</p>
-            </div>
-
-            <div class="box">
-              <p><span>email : </span>farmanpasha98@gmail.com</p>
-              <a href="https://www.linkedin.com/in/farmanmohd124/" target="_blank"><p><span>linkedin : </span>mohd-farman-105206200</p></a>
-              <a href="https://github.com/farmanmohd124" target="_blank"><p><span>github : </span>farmanmohd124</p></a>
-                
-            </div>
-          </div>
-          
-          <p class="resume-btn">
-          <a href="files/FARMAN_RESUME (3).pdf" target="_blank" class="btn">Resume</a>
-        </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- about section ends -->
-
-    <!-- code profile section starts  -->
-
-    <section class="blogs" id="blogs">
-      <h1 class="heading"><span> coding </span> profile</h1>
-
-      <div class="box-container">
-        <div class="box tilt">
-          <img src="images/LeetCode-logo.png" alt="" />
-          <div class="card-content">
-            <h3> solved 360+ problems<span></span></h3>
-            <a href="https://leetcode.com/farmanmohd124/" target="_blank" class="btn">Profile Link</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/gfg.jpeg" alt="" />
-          <div class="card-content">
-            <h3>Solved 300+ problems<span></span></h3>
-            <a href="https://auth.geeksforgeeks.org/user/farmanpwm1u/practice" target="_blank" class="btn">Profile Link</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/GitHub-Logo.png" alt="" />
-          <div class="card-content">
-            <h3>GitHub<span></span></h3>
-            <a href="https://github.com/farmanmohd124" target="_blank" class="btn">Profile Link</a>
-          </div>
-        </div>
-
-        <!-- <div class="box tilt">
-          <img src="images/leetcode.png" alt="" />
-          <div class="card-content">
-            <h3>100+ problems <span></span></h3>
-            <a href="https://leetcode.com/sunnydawara00/" target="_blank" class="btn">Profile Link</a>
-          </div>
-        </div> -->
-    </section>
-
-    <!-- code profile section ends -->
-
-    <!-- skills section starts  -->
-
-    <section class="services" id="services">
-      <h1 class="heading">my<span> skills </span> </h1>
-
-      <div class="box-container">
-        <div class="box tilt">
-          <i class="fas fa-code"></i>
-          <i class="fa-solid fa-brackets-curly"></i>
-          <h3>programming</h3>
-          <p>
-            C++,data structures & algorithms , javascript, python , SQL
-          </p>
-        </div>
-
-        <div class="box tilt">
-          <i class="fas fa-laptop-code"></i>
-          <h3>web development </h3>
-          <p>
-            html, css, javascript, Responsive designs
-          </p>
-        </div>
-
-        <div class="box tilt">
-          <i class="fas fa-crop-alt"></i>
-          <h3>frameworks</h3>
-          <p>
-            react-js, node-js, express-js, bootstrap
-          </p>
-        </div>
-
-        <div class="box tilt">
-          <i class="fas fa-toolbox"></i>
-          <h3>tools</h3>
-          <p>
-            MongoDB compass, VScode, DevTools
-          </p>
-        </div>
-
-  
-      </div>
-    </section>
-
-    <!-- skills section ends -->
-
-    <!-- projects section starts  -->
-
-    <section class="portfolio" id="portfolio">
-      <h1 class="heading">my<span> projects </span></h1>
-
-      <div class="box-container">
-        <div class="box tilt">
-          <img src="images/ecom_wallpaper.jpeg" alt="" />
-          
-          <div class="content">
-            <h3>E-commerce web app</h3>
-            <a href="https://github.com/farmanmohd124/E-commerce-web-app" target="_blank" class="btn">Demo</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/news_wallpaper.webp" alt="" />
-          <div class="content">
-            <h3>News web app</h3>
-            <a href="https://github.com/farmanmohd124/News-App-Website" target="_blank" class="btn">Demo</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/to_do_list.jpg" alt="" />
-          <div class="content">
-            <h3>To Do List</h3>
-            <a href="https://github.com/farmanmohd124/to_do_list" target="_blank" class="btn">Demo</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/tic-tac-toe.webp" alt="" />
-          <div class="content">
-            <h3>Tic-Tac-Toe</h3>
-            <a href="https://github.com/farmanmohd124/tic_tac_toe" target="_blank" class="btn">Demo</a>
-          </div>
-        </div>
-
-        <!-- <div class="box tilt">
-          <img src="images/todo.jpg" alt="" />
-          <div class="content">
-            <h3>Draggable Todos</h3>
-            <a href="https://sahil-d.github.io/Draggable-Todo/" target="_blank" class="btn">Demo</a>
-          </div>
-        </div>
-
-        <div class="box tilt">
-          <img src="images/tripexpenses.png" alt="" />
-          <div class="content">
-            <h3>Trip Expenses Manager</h3>
-            <a href="https://drive.google.com/drive/folders/1Ob-Q0ZZTkCRZEHtkAWAX6BQ-X7xuZE0z?usp=sharing" target="_blank" class="btn">Demo</a>
-          </div>
-        </div> -->
-      </div>
-    </section>
-
-    <!-- projects section ends -->
-
-    <!-- contact section starts  -->
-
-    <section class="contact" id="contact">
-      <h1 class="heading">contact <span> me </span></h1>
-
-      <div class="row">
-        <div class="image">
-          <img class="tilt" src="images/contact-img.svg" alt="" />
-        </div>
-
-        <form action="https://formsubmit.co/c8a06d9d0e3c6427aaf7c56a327f8524" method="POST">
-          <div class="inputBox">
-            <input type="text"  name="name" required placeholder="name" />
-            <input type="email" name="email" required placeholder="email" />
-          </div>
-
-          <input type="text"  name="subject" required placeholder="subject" class="box" />
-
-          <textarea
-             name="msg" required
-            placeholder="message"
-            id=""
-            cols="30"
-            rows="10"
-          ></textarea>
-
-          <input type="submit" class="btn" value="send message" />
-        </form>
-      </div>
-    </section>
-
-    <!-- contact section ends -->
-
-    <!-- footer section  -->
-
-    <div class="footer">
-      <span> &#169; all rights reserved </span>
+<nav>
+  <div class="wrap">
+    <div class="logo">Mohd <span>Farman</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
     </div>
+  </div>
+</nav>
 
-    <!-- javascript part  -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hello, I am</div>
+    <h1>Mohd Farman<br><span class="grad">AI Engineer</span></h1>
+    <div class="role">Production RAG &middot; Agentic AI &middot; Model Context Protocol (MCP)</div>
+    <p class="lead">AI Engineer with 2 years of experience building production LLM systems — RAG platforms, LangGraph agents and MCP servers that ship, get measured, and stay reliable.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>Immediate joiner</span>
+      <span class="badge">Gurugram based &middot; open to relocate</span>
+      <span class="badge cert">&#127941; Anthropic CCDV-F Certified</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1ij2HuBvl-qh76MWVJlFGcDmBjhbNAsja/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="mailto:farmanpasha98@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/farmanmohd124" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>71% &rarr; 91%</b><span>RAG answer accuracy on production evals</span></div>
+      <div class="stat"><b>20 tools</b><span>In my live MCP server</span></div>
+      <div class="stat"><b>-15%</b><span>LLM inference cost through optimisation</span></div>
+    </div>
+  </div>
+</header>
 
-    <!-- typed.js link  -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+<main class="wrap">
 
-    <!-- particles.js links  -->
-    <!-- <script src="js/particles.min.js"></script> -->
-    <!-- <script src="js/app.js"></script> -->
+<section id="about">
+  <div class="sec-head">
+    <div class="eyebrow">01 &mdash; About</div>
+    <h2>Building AI systems that ship</h2>
+  </div>
+  <div class="about-grid">
+    <div class="card">
+      <p>I build LLM applications end to end — retrieval, agent workflows, evaluation and the backend services that serve them. My focus is reliability: tracing, evals and guardrails, not just the model.</p>
+      <p>I also build in public, most recently an MCP server deployed live and listed on the official MCP Registry.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- vanilla-tilt.js link  -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+<section id="experience">
+  <div class="sec-head">
+    <div class="eyebrow">02 &mdash; Experience</div>
+    <h2>Where I have worked</h2>
+  </div>
+  <div class="timeline">
+    <article class="card job">
+      <div class="top">
+        <h3>Analyst <span class="org">@ Mente Consultancies</span></h3>
+        <span class="when">Jun 2025 &ndash; Sep 2026</span>
+      </div>
+      <ul>
+        <li>Built a <strong>production conversational RAG platform</strong> over <strong>1,000+ enterprise documents</strong> with multi-turn chat memory in PostgreSQL.</li>
+        <li><strong>Hybrid retrieval</strong> (Pinecone + BM25 + cross-encoder reranking) and <strong>LangGraph</strong> agent workflows, served via FastAPI on Azure.</li>
+        <li><strong>LangSmith evaluation and tracing</strong> — context precision/recall, faithfulness, answer relevance/correctness.</li>
+        <li>Results: accuracy <strong>71% &rarr; 91%</strong>, inference cost <strong>-15%</strong>.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Pinecone</span><span class="chip">BM25</span><span class="chip">LangSmith</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Azure</span>
+      </div>
+    </article>
 
-    <script>
-      let menu = document.querySelector('#menu-bars');
-      let header = document.querySelector('header');
+    <article class="card job">
+      <div class="top">
+        <h3>AI Intern <span class="org">@ Mente Consultancies</span></h3>
+        <span class="when">Dec 2024 &ndash; Jun 2025</span>
+      </div>
+      <ul>
+        <li>Prototyped LLM and document-processing features — embeddings, chunking, OCR — that grew into the platform above.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">LLMs</span><span class="chip">Embeddings</span><span class="chip">OCR &amp; Document AI</span><span class="chip">Prompt Engineering</span>
+      </div>
+    </article>
 
-      menu.onclick = () => {
-        menu.classList.toggle('fa-times');
-        header.classList.toggle('active');
-      };
+    <article class="card job">
+      <div class="top">
+        <h3>Graduate Engineer Trainee <span class="org">@ BCH Electric Limited</span></h3>
+        <span class="when">Jul 2024 &ndash; Dec 2024</span>
+      </div>
+      <ul>
+        <li>Built Python and SQL dashboards and reporting automation for operations teams, replacing manual spreadsheet reporting.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dashboards</span><span class="chip">Automation</span>
+      </div>
+    </article>
+  </div>
+</section>
 
-      window.onscroll = () => {
-        menu.classList.remove('fa-times');
-        header.classList.remove('active');
-      };
+<section id="projects">
+  <div class="sec-head">
+    <div class="eyebrow">03 &mdash; Projects</div>
+    <h2>Things I have built</h2>
+    <p>Deployed, tested and live — not just demos.</p>
+  </div>
+  <div class="proj-grid">
+    <article class="card proj">
+      <div class="tag">MCP &middot; Deployed live &middot; Open source</div>
+      <h3>Stock Research MCP Server</h3>
+      <p>A Model Context Protocol server for equity research — quotes, financials, indicators, backtesting, SEC filings, watchlist and portfolio tracking — over Streamable HTTP and STDIO, with OAuth access, per-user isolation and PostgreSQL. Validated with <strong>55 pytest tests</strong> and <strong>169 manual test cases passed</strong>.</p>
+      <div class="meta"><span class="live">Live</span> &middot; Published on the official MCP Registry as <code>io.github.farmanmohd124/stock-research-mcp-server</code></div>
+      <div class="links">
+        <a href="https://stock-research-mcp-server.fastmcp.app/mcp" target="_blank" rel="noopener">Live Server &rarr;</a>
+        <a href="https://github.com/farmanmohd124/stock-research-mcp-server" target="_blank" rel="noopener">GitHub &rarr;</a>
+        <a href="https://registry.modelcontextprotocol.io/?q=farmanmohd124" target="_blank" rel="noopener">MCP Registry &rarr;</a>
+      </div>
+      <div class="chips"><span class="chip">MCP</span><span class="chip">FastMCP</span><span class="chip">OAuth</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span><span class="chip">Python</span></div>
+    </article>
 
-      var typed = new Typed('.typing-text', {
-        strings: ['full stack developer', 'full stack developer'],
-        loop: false,
-        typeSpeed: 50,
-      });
+    <article class="card proj">
+      <div class="tag">Agentic AI &middot; Evaluation</div>
+      <h3>Grounded Service Agent</h3>
+      <p>A tool-using agent that answers only from verified sources, with hallucination/prompt-injection guardrails, output validation and an offline evaluation suite.</p>
+      <div class="meta">Open source on GitHub.</div>
+      <div class="links">
+        <a href="https://github.com/farmanmohd124/grounded-service-agent" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
+      <div class="chips"><span class="chip">Agents</span><span class="chip">Tool Calling</span><span class="chip">Guardrails</span><span class="chip">LLM Evaluation</span><span class="chip">Python</span></div>
+    </article>
+  </div>
+</section>
 
-      VanillaTilt.init(document.querySelectorAll('.tilt'), {
-        max: 5,
-      });
-    </script>
-  </body>
+<section id="skills">
+  <div class="sec-head">
+    <div class="eyebrow">04 &mdash; Skills</div>
+    <h2>What I work with</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="card skill">
+      <h3>GenAI &amp; LLM Engineering</h3>
+      <p class="sub">Retrieval, agents and evaluation in production</p>
+      <div class="chips">
+        <span class="chip">RAG</span><span class="chip">Hybrid Retrieval</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">Model Context Protocol (MCP)</span><span class="chip">Multi-Agent Systems</span><span class="chip">Prompt Engineering</span><span class="chip">Context Engineering</span><span class="chip">LLM Evaluation (LangSmith)</span><span class="chip">OCR &amp; Document AI</span><span class="chip">Embeddings / Vector Search</span><span class="chip">Pinecone</span><span class="chip">FAISS</span><span class="chip">OpenAI API</span>
+      </div>
+    </div>
+    <div class="card skill">
+      <h3>Backend &amp; Data</h3>
+      <p class="sub">Services and data layers behind the AI</p>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Docker</span><span class="chip">C++</span><span class="chip">REST APIs</span><span class="chip">Git</span>
+      </div>
+    </div>
+    <div class="card skill">
+      <h3>Cloud &amp; Tools</h3>
+      <p class="sub">Where my systems run</p>
+      <div class="chips">
+        <span class="chip">Microsoft Azure</span><span class="chip">AWS Bedrock</span><span class="chip">Oracle Cloud (OCI)</span><span class="chip">Claude Code</span><span class="chip">OpenAI Codex</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="sec-head">
+    <div class="eyebrow">05 &mdash; Certifications</div>
+    <h2>Credentials</h2>
+  </div>
+  <div class="grid3">
+    <article class="card cert">
+      <h3>Claude Certified Developer – Foundations (CCDV-F)</h3>
+      <div class="issuer">Anthropic &middot; Dec 2026 &middot; Score 100%</div>
+      <p>Agentic AI, Model Context Protocol, LLM application evaluation, AI security and context engineering.</p>
+      <div class="links"><a href="https://www.credly.com/badges/969b3673-71ed-46a8-a14a-0ecdd8506c27" target="_blank" rel="noopener">Verify badge &rarr;</a></div>
+    </article>
+    <article class="card cert">
+      <h3>OCI 2025 Certified Generative AI Professional</h3>
+      <div class="issuer">Oracle Cloud Infrastructure</div>
+      <p>Generative AI services, LLM application development and deployment on Oracle Cloud.</p>
+      <div class="links"><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B525C84656D7B7AE9E62CCFFAE1B6260A1E928E023086D628F9C4201FB6CE4B5" target="_blank" rel="noopener">Verify badge &rarr;</a></div>
+    </article>
+    <article class="card cert">
+      <h3>OCI 2025 Certified AI Foundations Associate</h3>
+      <div class="issuer">Oracle Cloud Infrastructure</div>
+      <p>AI and machine learning foundations on Oracle Cloud Infrastructure.</p>
+      <div class="links"><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=BE3ECE9FA6F9B17AFC65C58902BB9FA64DF7B3BB58FCA419EADA272B4F2E6B82" target="_blank" rel="noopener">Verify badge &rarr;</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head">
+    <div class="eyebrow">06 &mdash; Education &amp; Coding Profiles</div>
+    <h2>Background</h2>
+  </div>
+  <div class="grid3">
+    <article class="card cert">
+      <h3>B.Tech, Production &amp; Industrial Engineering</h3>
+      <div class="issuer">NIT Kurukshetra &middot; 2020 &ndash; 2024</div>
+      <p>Graduated with a GPA of <strong>8.75 / 10</strong>. CodeChef Global Rank 139 (Starter 102); 1,000+ DSA problems solved across LeetCode and GeeksforGeeks.</p>
+    </article>
+    <a class="card profile" href="https://leetcode.com/farmanmohd124" target="_blank" rel="noopener" style="color:var(--text)">
+      <div><h3>LeetCode</h3><p>leetcode.com/farmanmohd124</p></div><span class="arrow">&rarr;</span>
+    </a>
+    <a class="card profile" href="https://www.geeksforgeeks.org/profile/farmanpwm1u" target="_blank" rel="noopener" style="color:var(--text)">
+      <div><h3>GeeksforGeeks</h3><p>geeksforgeeks.org/profile/farmanpwm1u</p></div><span class="arrow">&rarr;</span>
+    </a>
+    <a class="card profile" href="https://github.com/farmanmohd124" target="_blank" rel="noopener" style="color:var(--text)">
+      <div><h3>GitHub</h3><p>github.com/farmanmohd124</p></div><span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card contact">
+    <div class="eyebrow">07 &mdash; Contact</div>
+    <h2>Let&rsquo;s build something intelligent</h2>
+    <p>Open to AI Engineer / GenAI Engineer roles. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="mailto:farmanpasha98@gmail.com">farmanpasha98@gmail.com</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1ij2HuBvl-qh76MWVJlFGcDmBjhbNAsja/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/farmanmohd124" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/farmanmohd124" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Mohd Farman &middot; AI Engineer</span>
+    <span><a href="mailto:farmanpasha98@gmail.com">farmanpasha98@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
 </html>
